@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>법률 절차 안내</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        /* 탭 활성화 스타일 */
+        .tab-active {
+            border-color: #2563eb; /* blue-600 */
+            color: #2563eb;
+            background-color: #eff6ff; /* blue-50 */
+        }
+        /* 타임라인 스텝 클릭 효과 */
+        .timeline-step {
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .timeline-step:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        /* 모달 애니메이션 */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 300ms, transform 300ms;
+        }
+        .modal-leave {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .modal-leave-active {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 300ms, transform 300ms;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 헤더 및 네비게이션 -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="text-2xl font-bold text-blue-800">법률 절차 안내</a>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#procedures" class="text-gray-600 hover:text-blue-700 font-medium">민원 절차</a>
+                    <a href="#faq" class="text-gray-600 hover:text-blue-700 font-medium">자주 묻는 질문</a>
+                    <a href="#contacts" class="text-gray-600 hover:text-blue-700 font-medium">기관 연락처</a>
+                    <a href="#locations" class="text-gray-600 hover:text-blue-700 font-medium">위치 안내</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <a href="#procedures" class="block py-3 px-4 text-sm text-gray-600 hover:bg-blue-50">민원 절차</a>
+            <a href="#faq" class="block py-3 px-4 text-sm text-gray-600 hover:bg-blue-50">자주 묻는 질문</a>
+            <a href="#contacts" class="block py-3 px-4 text-sm text-gray-600 hover:bg-blue-50">기관 연락처</a>
+            <a href="#locations" class="block py-3 px-4 text-sm text-gray-600 hover:bg-blue-50">위치 안내</a>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <section class="text-center py-12 md:py-20 bg-white rounded-xl shadow-md">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4">어려운 법률 절차, 쉽게 안내해 드립니다.</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">궁금한 법률 민원 절차를 단계별로 확인하고<br class="hidden sm:block"> 필요한 정보를 한곳에서 찾아보세요.</p>
+        </section>
+
+        <!-- 1. 단계별 민원 절차 (업그레이드) -->
+        <section id="procedures" class="mt-16 scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">기본 민원 절차 안내</h2>
+            
+            <!-- 탭 메뉴 -->
+            <div id="procedure-tabs" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+                <button data-target="timeline-litigation" class="tab-button tab-active text-sm md:text-base font-semibold py-2 px-4 border-b-2 rounded-t-lg">소액 민사소송</button>
+                <button data-target="timeline-registration" class="tab-button text-sm md:text-base font-semibold py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-blue-600">부동산 등기</button>
+                <button data-target="timeline-complaint" class="tab-button text-sm md:text-base font-semibold py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-blue-600">고소/고발</button>
+                <button data-target="timeline-proof" class="tab-button text-sm md:text-base font-semibold py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-blue-600">내용증명</button>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- 타임라인 컨테이너 -->
+                <div id="timeline-container">
+                    <!-- 소액 민사소송 타임라인 -->
+                    <div id="timeline-litigation" class="timeline-content">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <h3 class="text-xl font-bold mb-6 text-blue-700">소액 민사소송 (3,000만원 이하)</h3>
+                            <div class="relative">
+                                <div class="absolute left-4 top-4 h-full border-l-2 border-blue-200"></div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="1. 소장 접수" data-docs="소장, 증거서류(차용증, 계약서 등), 위임장(대리인 선임 시)" data-period="소멸시효 완성 전" data-notes="관할 법원(피고 주소지)을 확인하고, 인지대와 송달료를 납부해야 합니다. 전자소송 사이트에서 온라인 접수도 가능합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                                    <h4 class="font-bold text-lg mb-1">소장 접수</h4><p class="text-gray-600">법원에 소송을 제기하는 첫 단계입니다.</p>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="2. 답변서 제출" data-docs="답변서, 증거자료" data-period="소장 부본 송달 후 30일 이내" data-notes="피고는 원고의 주장에 대한 답변서를 제출해야 합니다. 제출하지 않으면 무변론 판결로 패소할 수 있습니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                                    <h4 class="font-bold text-lg mb-1">답변서 제출 (피고)</h4><p class="text-gray-600">원고의 주장에 대해 반박하는 서류를 제출합니다.</p>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="3. 변론 기일" data-docs="준비서면, 증거자료, 신분증" data-period="법원에서 지정" data-notes="판사 앞에서 양측이 각자의 주장을 펼칩니다. 소액사건은 보통 1회의 변론으로 종결됩니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                                    <h4 class="font-bold text-lg mb-1">변론 기일</h4><p class="text-gray-600">원고와 피고가 법정에서 주장을 다툽니다.</p>
+                                </div>
+                                <div class="timeline-step relative pl-12" data-title="4. 판결 선고" data-docs="판결문" data-period="변론 종결 후 통상 2~4주" data-notes="판결에 불복할 경우, 판결문을 송달받은 날로부터 2주 이내에 항소할 수 있습니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                                    <h4 class="font-bold text-lg mb-1">판결 선고</h4><p class="text-gray-600">법원이 소송의 승패를 결정합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 부동산 등기 타임라인 (숨김) -->
+                    <div id="timeline-registration" class="timeline-content hidden">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <h3 class="text-xl font-bold mb-6 text-green-700">부동산 등기 (소유권 이전)</h3>
+                            <div class="relative">
+                                <div class="absolute left-4 top-4 h-full border-l-2 border-green-200"></div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="1. 계약 체결 및 실거래 신고" data-docs="부동산 매매 계약서" data-period="계약 체결일로부터 30일 이내" data-notes="관할 시/군/구청에 부동산 거래를 신고하고 신고필증을 발급받아야 합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                                    <h4 class="font-bold text-lg mb-1">계약 및 실거래 신고</h4>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="2. 필요 서류 발급" data-docs="등기필정보, 매도인 인감증명서, 주민등록초본, 토지/건축물대장, 취득세 영수필확인서 등" data-period="등기 신청 전" data-notes="매도인과 매수인이 각각 준비해야 할 서류가 많으므로 꼼꼼히 확인해야 합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                                    <h4 class="font-bold text-lg mb-1">필요 서류 발급</h4>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="3. 등기 신청서 작성 및 제출" data-docs="소유권이전등기 신청서, 위임장(법무사 위임 시)" data-period="잔금 지급일로부터 60일 이내" data-notes="부동산 소재지 관할 등기소에 방문하거나 인터넷 등기소를 통해 신청합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                                    <h4 class="font-bold text-lg mb-1">등기 신청</h4>
+                                </div>
+                                <div class="timeline-step relative pl-12" data-title="4. 등기 완료 및 등기필정보 수령" data-docs="등기필정보 및 등기완료통지서" data-period="신청 후 약 3~7일" data-notes="등기가 완료되면 등기사항전부증명서(등기부등본)를 발급받아 소유권이 제대로 이전되었는지 최종 확인합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                                    <h4 class="font-bold text-lg mb-1">등기 완료</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 고소/고발 타임라인 (숨김) -->
+                    <div id="timeline-complaint" class="timeline-content hidden">
+                         <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                            <h3 class="text-xl font-bold mb-6 text-red-700">고소 / 고발</h3>
+                            <div class="relative">
+                                <div class="absolute left-4 top-4 h-full border-l-2 border-red-200"></div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="1. 고소장/고발장 작성" data-docs="고소장 또는 고발장, 신분증, 증거자료(사진, 녹취록, 진단서 등)" data-period="범죄를 알게 된 날로부터 6개월(친고죄) 등 범죄별로 상이" data-notes="피고소인의 인적사항, 범죄 사실, 처벌 의사를 명확히 기재해야 합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                                    <h4 class="font-bold text-lg mb-1">고소(발)장 작성</h4>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="2. 경찰서/검찰청 제출" data-docs="작성한 고소(발)장 및 증거자료 일체" data-period="-" data-notes="피고소인의 주소지 또는 범죄 발생지 관할 수사기관에 제출하는 것이 일반적입니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                                    <h4 class="font-bold text-lg mb-1">수사기관 제출</h4>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="3. 고소인/피고소인 조사" data-docs="신분증" data-period="사건 접수 후" data-notes="수사관이 사건 관계자들을 소환하여 진술을 듣습니다. 일관되고 구체적인 진술이 중요합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                                    <h4 class="font-bold text-lg mb-1">경찰/검찰 조사</h4>
+                                </div>
+                                <div class="timeline-step relative pl-12" data-title="4. 사건 처분 결과 통지" data-docs="사건처분결과통지서" data-period="수사 종결 후" data-notes="검사가 기소(재판 회부), 불기소(무혐의 등), 기소유예 등의 처분을 결정하고 결과를 통지합니다. 불복 시 항고할 수 있습니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                                    <h4 class="font-bold text-lg mb-1">검찰 처분</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 내용증명 타임라인 (숨김) -->
+                    <div id="timeline-proof" class="timeline-content hidden">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                             <h3 class="text-xl font-bold mb-6 text-yellow-700">내용증명 발송</h3>
+                             <div class="relative">
+                                <div class="absolute left-4 top-4 h-full border-l-2 border-yellow-200"></div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="1. 문서 작성" data-docs="내용증명 문서" data-period="-" data-notes="발신인, 수신인의 성명과 주소, 전달할 내용을 6하 원칙에 따라 명확하게 작성합니다. 총 3부를 준비합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                                    <h4 class="font-bold text-lg mb-1">문서 작성</h4>
+                                </div>
+                                <div class="timeline-step relative mb-8 pl-12" data-title="2. 우체국 방문" data-docs="작성한 문서 3부, 봉투, 신분증" data-period="-" data-notes="가까운 우체국 창구에 방문하여 내용증명 발송을 요청합니다. 인터넷 우체국을 통해서도 가능합니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                                    <h4 class="font-bold text-lg mb-1">우체국 방문</h4>
+                                </div>
+                                <div class="timeline-step relative pl-12" data-title="3. 발송 및 보관" data-docs="발신인용 내용증명 원본 1부" data-period="-" data-notes="우체국에서 확인 후 1부는 수신인에게 발송, 1부는 우체국에서 3년간 보관, 1부는 발신인에게 돌려줍니다.">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                                    <h4 class="font-bold text-lg mb-1">발송 및 보관</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 이하 FAQ, 기관 연락처, 위치 안내, 푸터 섹션은 이전과 동일 -->
+        <section id="faq" class="mt-16 scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">자주 묻는 질문</h2>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="accordion-item bg-white rounded-lg shadow-sm border border-gray-200">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold">
+                        <span>내용증명은 법적 효력이 있나요?</span>
+                        <svg class="accordion-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">내용증명 자체만으로는 직접적인 법적 강제력이 발생하지 않습니다. 하지만 특정 내용을 상대방에게 고지했다는 사실을 우체국이 증명해주므로, 향후 소송 등에서 중요한 증거자료로 활용될 수 있습니다.</p>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white rounded-lg shadow-sm border border-gray-200">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold">
+                        <span>소액사건 심판은 무엇인가요?</span>
+                        <svg class="accordion-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">소송 가액이 3,000만 원 이하인 금전 관련 소송을 보다 신속하고 간편한 절차에 따라 처리하는 재판 제도입니다. 일반 민사소송에 비해 절차가 간단하고 빠르게 진행되는 장점이 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="mt-16 scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">주요 기관 연락처</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-200">
+                    <h3 class="font-bold text-lg mb-2">법무부</h3><p class="text-gray-600">종합 민원 안내</p><p class="text-2xl font-bold text-blue-700 my-3">02-2110-3000</p><a href="#" class="text-blue-600 hover:underline">홈페이지 바로가기</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-200">
+                    <h3 class="font-bold text-lg mb-2">대한법률구조공단</h3><p class="text-gray-600">법률 상담 및 소송 지원</p><p class="text-2xl font-bold text-blue-700 my-3">국번없이 132</p><a href="#" class="text-blue-600 hover:underline">홈페이지 바로가기</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center border border-gray-200">
+                    <h3 class="font-bold text-lg mb-2">대법원</h3><p class="text-gray-600">전자소송 및 사건 검색</p><p class="text-2xl font-bold text-blue-700 my-3">02-3480-1100</p><a href="#" class="text-blue-600 hover:underline">홈페이지 바로가기</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="locations" class="mt-16 scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">찾아오시는 길 (예시: 법무부)</h2>
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200">
+                 <div class="w-full h-80 bg-gray-200 flex items-center justify-center">
+                    <p class="text-gray-500">지도 API를 사용하여 여기에 지도를 표시합니다.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg">법무부 정부과천청사</h3><p class="text-gray-600 mt-1">경기도 과천시 관문로 47 (중앙동)</p><p class="text-gray-600 mt-2"><span class="font-semibold">지하철:</span> 4호선 정부과천청사역 1, 6번 출구</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <p>&copy; 2024 법무부. All Rights Reserved.</p>
+            <p class="text-sm text-gray-400 mt-2">본 사이트는 정보 제공을 목적으로 하며, 법적 효력을 갖는 공식적인 문서가 아닙니다.</p>
+        </div>
+    </footer>
+
+    <!-- 상세 정보 모달 -->
+    <div id="procedure-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div id="modal-content" class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-enter">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-title" class="text-2xl font-bold text-gray-900"></h3>
+                    <button id="modal-close-button" class="text-gray-400 hover:text-gray-600">&times;</button>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-lg text-blue-700 flex items-center"><i class="fa-solid fa-file-lines mr-2"></i>필요 서류</h4>
+                        <p id="modal-docs" class="mt-1 text-gray-600 bg-blue-50 p-3 rounded-md"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg text-green-700 flex items-center"><i class="fa-solid fa-calendar-days mr-2"></i>관련 기간</h4>
+                        <p id="modal-period" class="mt-1 text-gray-600 bg-green-50 p-3 rounded-md"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg text-red-700 flex items-center"><i class="fa-solid fa-circle-exclamation mr-2"></i>유의점</h4>
+                        <p id="modal-notes" class="mt-1 text-gray-600 bg-red-50 p-3 rounded-md"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- 모바일 메뉴 토글 ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // --- FAQ 아코디언 ---
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.accordion-icon');
+                    
+                    // 다른 열린 항목들 닫기
+                    document.querySelectorAll('.accordion-content').forEach(c => {
+                        if (c !== content) {
+                            c.style.maxHeight = null;
+                            c.previousElementSibling.querySelector('.accordion-icon').classList.remove('rotate-180');
+                        }
+                    });
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            // --- 절차 안내 탭 및 모달 기능 ---
+            const tabs = document.querySelectorAll('.tab-button');
+            const timelines = document.querySelectorAll('.timeline-content');
+            const modal = document.getElementById('procedure-modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalCloseButton = document.getElementById('modal-close-button');
+
+            // 탭 클릭 이벤트
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 모든 탭 비활성화
+                    tabs.forEach(t => t.classList.remove('tab-active', 'text-blue-600', 'bg-blue-50'));
+                    tabs.forEach(t => t.classList.add('text-gray-500', 'border-transparent'));
+                    
+                    // 클릭된 탭 활성화
+                    tab.classList.add('tab-active', 'text-blue-600', 'bg-blue-50');
+                    tab.classList.remove('text-gray-500', 'border-transparent');
+
+                    // 모든 타임라인 숨기기
+                    timelines.forEach(timeline => timeline.classList.add('hidden'));
+                    
+                    // 해당 타임라인 보이기
+                    document.getElementById(tab.dataset.target).classList.remove('hidden');
+                });
+            });
+
+            // 타임라인 단계 클릭 이벤트 (모달 열기)
+            document.querySelectorAll('.timeline-step').forEach(step => {
+                step.addEventListener('click', () => {
+                    // 데이터 속성에서 정보 가져오기
+                    const title = step.dataset.title;
+                    const docs = step.dataset.docs;
+                    const period = step.dataset.period;
+                    const notes = step.dataset.notes;
+
+                    // 모달에 정보 채우기
+                    document.getElementById('modal-title').innerText = title;
+                    document.getElementById('modal-docs').innerText = docs;
+                    document.getElementById('modal-period').innerText = period;
+                    document.getElementById('modal-notes').innerText = notes;
+
+                    // 모달 보이기
+                    modal.classList.remove('hidden');
+                    modalContent.classList.remove('modal-leave', 'modal-leave-active');
+                    modalContent.classList.add('modal-enter', 'modal-enter-active');
+                });
+            });
+
+            // 모달 닫기 함수
+            const closeModal = () => {
+                modalContent.classList.remove('modal-enter', 'modal-enter-active');
+                modalContent.classList.add('modal-leave', 'modal-leave-active');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // 애니메이션 시간과 일치
+            };
+
+            // 모달 닫기 버튼 및 배경 클릭 이벤트
+            modalCloseButton.addEventListener('click', closeModal);
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
